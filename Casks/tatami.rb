@@ -1,25 +1,15 @@
 cask "tatami" do
-  # 兩段式 version：產出檔名是 tatami-<版本>-<短sha>.dmg，光靠版本號組不出下載
-  # 連結。version.csv.first/second 就是 Homebrew 給這種檔名的機制。兩個值都由
-  # 上游的 Scripts/release.sh 跑完之後直接印在螢幕上。
-  version "0.1.3,f24ed6c"
-  sha256 "d962d3672213c1a494c1b19dd4ed37de39847b38ecbba732a0e31191a7bdb69b"
+  # 兩個值都由上游的 Scripts/release.sh 跑完之後直接印在螢幕上。
+  version "0.1.4"
+  sha256 "42dd4e1dfc8fe2ff12c72979441c79dd19e061d7f6cce350c33804499ab521a9"
 
-  url "https://github.com/Mikimoto/homebrew-tatami/releases/download/v#{version.csv.first}/tatami-#{version.csv.first}-#{version.csv.second}.dmg"
+  url "https://github.com/Mikimoto/homebrew-tatami/releases/download/v#{version}/tatami-#{version}.dmg"
   name "tatami"
   desc "Window manager with a layout per space, a grid panel, and drag snapping"
   homepage "https://github.com/Mikimoto/homebrew-tatami"
 
-  # 刻意沒有 `livecheck do`。**這不等於沒有 livecheck**——Homebrew 會從上面那個
-  # GitHub release url 推一個預設策略，而它只吐得出 `0.1.0`、認不得兩段式
-  # version。後果是 `brew audit --online` 必定報一筆
-  # 「Version '<版本>,<短sha>' differs from '<版本>' retrieved by livecheck」，
-  # 對的版本也一樣報。（這裡刻意不寫當前的字面值——它每次發版都會變，
-  # 而一句每次發版都變假的註解比沒有更糟。）那是已知的假陽性，不是待修：要它閉嘴就得寫一個把短 sha
-  # 也組進去的自訂 strategy，而那正是「多一個會壞掉的活動零件」——維護者就是
-  # 上游本人，release.sh 跑完直接把該換的兩個值印在螢幕上。
-  # 所以驗這個 cask 用 `brew audit --cask mikimoto/tatami/tatami`（不帶 --online）。
-  # 要先 tap 起來——Homebrew 7 起 `brew audit <路徑>` 已停用，只吃名字。
+  # dmg 裡只有 arm64（release.sh 沒有建 universal），Intel 裝了打不開。
+  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "Tatami.app"
