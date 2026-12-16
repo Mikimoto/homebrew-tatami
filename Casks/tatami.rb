@@ -1,7 +1,7 @@
 cask "tatami" do
   # 兩個值都由上游的 Scripts/release.sh 跑完之後直接印在螢幕上。
-  version "0.1.4"
-  sha256 "42dd4e1dfc8fe2ff12c72979441c79dd19e061d7f6cce350c33804499ab521a9"
+  version "0.1.5"
+  sha256 "8dde35226ae3599093d936e67f079b261dd74083af2bef48827ad04c34c76098"
 
   url "https://github.com/Mikimoto/homebrew-tatami/releases/download/v#{version}/tatami-#{version}.dmg"
   name "tatami"
